@@ -26,7 +26,7 @@ import java.util.concurrent.Executors;
 
 public final class MainActivity extends Activity {
     private static final int WIFI_PERMISSION_REQUEST = 1001;
-    private static final String[] CARRIER_SUFFIXES = {"@telecom", "@cmcc", "@unicom"};
+    private static final String[] CARRIER_SUFFIXES = {"@telecom", "@cmcc", "@unicom", ""};
 
     private EditText accountInput;
     private EditText passwordInput;

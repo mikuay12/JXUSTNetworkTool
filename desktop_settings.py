@@ -18,6 +18,7 @@ CARRIERS = {
     "@telecom": "电信",
     "@cmcc": "移动",
     "@unicom": "联通",
+    "": "校园网",
 }
 DEFAULT_CARRIER = "@unicom"
 CONNECTION_MODES = {"wifi": "无线", "ethernet": "有线"}
@@ -33,7 +34,7 @@ ERROR_ALREADY_EXISTS = 183
 def base_account(account: str) -> str:
     account = account.strip()
     for suffix in CARRIERS:
-        if account.lower().endswith(suffix):
+        if suffix and account.lower().endswith(suffix):
             return account[:-len(suffix)].strip()
     return account
 
