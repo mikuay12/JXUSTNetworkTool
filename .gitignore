@@ -5,15 +5,14 @@
 *.iml
 local.properties
 
-# Python and Android build outputs
-build/
-dist/
-__pycache__/
-.venv/
+# Rust and Android build outputs
+/target/
+/dist/
 .gradle/
 .local-build/
-*.pyc
+android-app/app/build/
 *.exe
+*.pdb
 *.apk
 *.aab
 *.idsig

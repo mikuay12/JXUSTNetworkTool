@@ -1,0 +1,40 @@
+[package]
+name = "campus-wlan-tool"
+version = "1.1.0"
+edition = "2024"
+description = "Windows desktop client for JXUST campus network authentication"
+license-file = "LICENSE"
+
+[[bin]]
+name = "CampusWLAN"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.33.3", default-features = false, features = ["default_fonts", "glow"] }
+httparse = "1.10"
+rand = "0.9"
+regex = "1.13"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+socket2 = "0.6"
+tempfile = "3.15"
+url = "2.5"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Networking_WinSock",
+    "Win32_Security_Cryptography",
+    "Win32_System_Memory",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+lto = "thin"
+strip = "symbols"
+codegen-units = 1
